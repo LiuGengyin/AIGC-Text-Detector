@@ -64,7 +64,7 @@ AIGC-Text-Detector/
 
 ```powershell
 git lfs install
-git clone <your-repo-url> AIGC-Text-Detector
+git clone https://github.com/LiuGengyin/AIGC-Text-Detector/ AIGC-Text-Detector
 cd AIGC-Text-Detector
 .\scripts\verify_release.ps1   # 检查权重与数据是否完整
 ```
