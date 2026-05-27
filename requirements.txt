@@ -1,0 +1,26 @@
+# 深度学习与 NLP
+torch>=2.1.0
+transformers>=4.36.0
+datasets>=2.16.0
+accelerate>=0.25.0
+
+# 训练监控与评估
+wandb>=0.16.0
+scikit-learn>=1.3.0
+
+# 数据处理与工具
+pandas>=2.1.0
+numpy>=1.24.0
+tqdm>=4.66.0
+langdetect>=1.0.9
+
+# 数据下载（prepare_data.py）
+gdown>=5.2.0
+kagglehub>=0.2.0
+
+# 可选：序列化与配置
+pyyaml>=6.0.1
+
+# UCAS 提交与评估（prediction.py / evaluate.py）
+openpyxl>=3.1.0
+huggingface_hub>=0.20.0

@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 本地私有详细说明（不公开）
+private/
+
+# 实验与缓存（发布权重仅在 checkpoints/run6-e2-best/）
+outputs/
+checkpoints/run1-best/
+wandb/
+*.log
+training_progress.json.tmp
+
+# 数据缓存（需在线重新下载）
+data/raw/
+data/cache/
+
+# 非发布版 processed（发布包仅包含 run6_ml）
+data/processed/*
+!data/processed/run6_ml/
+!data/processed/run6_ml/*.jsonl
+
+# 课程 test1 体积大，使用者自行放置；发布包含 val 评估集
+data/ucas/*
+!data/ucas/README.md
+!data/ucas/UCAS_AISAD_TEXT-val.csv
+!data/ucas/UCAS_AISAD_TEXT-val_label.csv
+
+# 根目录课程 CSV 副本（正式路径在 data/ucas/）
+/UCAS_AISAD_TEXT-*.csv
+
+# 训练中间大权重（发布在 checkpoints/run6-e2-best/）
+outputs/**/best/model.safetensors
+outputs/**/last/model.safetensors
+
+# 历史 Run1 结果（发布仅保留 ucas_run6_e2）
+results/_demo/
+results/ucas/
+
+# 若不用 Git LFS，可取消下行注释并改用 Release 分发权重
+# checkpoints/run6-e2-best/model.safetensors

@@ -1,0 +1,43 @@
+# AIGC 文本二分类训练配置示例（GTX 4070 等 8GB 级显存可参考）
+# 用法：python -m src.train --config configs/train_config.yaml
+# Run6-E2 发布：configs/train_config_run6_stage1.yaml + train_config_run6_e2.yaml
+# 推理：checkpoints/run6-e2-best/
+# 命令行参数会覆盖本文件中的同名项。
+
+model_name: distilroberta-base
+num_labels: 2
+
+# 数据路径（相对项目根目录）
+train_path: data/processed/train.jsonl
+val_path: data/processed/val.jsonl
+max_length: 512
+
+# 模型与 checkpoint 输出目录
+output_dir: outputs/run1
+
+# 训练超参（4070 建议 batch_size=8，配合梯度累积等效更大 batch）
+batch_size: 8
+num_epochs: 3
+learning_rate: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+gradient_accumulation_steps: 2
+
+# 混合精度（CUDA 上默认开启 FP16）
+use_amp: true
+
+# 随机种子与 DataLoader
+seed: 42
+num_workers: 0
+
+# 仅当 eval_steps > 0 时在训练步中做额外验证；默认 0，仅在每个 epoch 末验证
+eval_steps: 0
+
+# Weights & Biases（可选）
+use_wandb: false
+wandb_project: AIGC-Text-Detector
+wandb_run_name: null
+
+# OOM 时自动将 batch_size 减半直至该下限
+min_batch_size: 1

@@ -1,0 +1,37 @@
+# 调优训练配置（在 run1 最佳权重上继续微调）
+# run1 观察：Epoch2 F1=0.940 最佳，Epoch3 略回落 → 降低 LR、加强正则、早停
+#
+# 用法：
+#   python src/train.py --config configs/train_config_tuned.yaml
+
+# 从 run1 最佳 checkpoint 热启动（相对项目根目录）
+model_name: outputs/run1/best
+num_labels: 2
+
+train_path: data/processed/train.jsonl
+val_path: data/processed/val.jsonl
+max_length: 512
+output_dir: outputs/run2
+
+batch_size: 8
+num_epochs: 5
+# 较 run1 略低的学习率，避免破坏已学到的表示
+learning_rate: 1.0e-5
+weight_decay: 0.05
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+# 等效 batch = 8 * 4 = 32，梯度更稳
+gradient_accumulation_steps: 4
+
+use_amp: true
+seed: 42
+num_workers: 0
+eval_steps: 0
+
+# 连续 2 轮验证 F1 无提升则停止
+early_stopping_patience: 2
+
+use_wandb: false
+wandb_project: AIGC-Text-Detector
+wandb_run_name: run2-tuned
+min_batch_size: 1

@@ -1,0 +1,30 @@
+# Run3：在 Run1 基础上加入多语言数据后微调（仍禁止 M4/HC3 训练）
+# 数据：python scripts/prepare_data.py --dedup --include-multilingual --output_dir data/processed/run3
+
+model_name: checkpoints/run1-best
+num_labels: 2
+
+train_path: data/processed/run3/train.jsonl
+val_path: data/processed/run3/val.jsonl
+max_length: 512
+
+output_dir: outputs/run3_multilingual
+
+batch_size: 8
+num_epochs: 2
+learning_rate: 1.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+gradient_accumulation_steps: 2
+
+use_amp: true
+seed: 42
+num_workers: 0
+eval_steps: 0
+early_stopping_patience: 1
+
+use_wandb: false
+wandb_project: AIGC-Text-Detector
+wandb_run_name: run3-multilingual
+min_batch_size: 1

@@ -1,0 +1,5 @@
+# Git LFS：XLM-R 发布权重约 1.1GB
+checkpoints/run6-e2-best/model.safetensors filter=lfs diff=lfs merge=lfs -text
+# 历史 Run1（约 313MB，若仍保留目录）
+checkpoints/run1-best/model.safetensors filter=lfs diff=lfs merge=lfs -text
+*.safetensors filter=lfs diff=lfs merge=lfs -text

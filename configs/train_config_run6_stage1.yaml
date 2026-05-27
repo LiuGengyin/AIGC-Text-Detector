@@ -1,0 +1,30 @@
+# Run6 Stage1：XLM-R 骨干 + run6_ml 多语言数据，训练 2 epoch
+# 数据：见 README「准备 run6_ml」一节
+
+model_name: xlm-roberta-base
+num_labels: 2
+
+train_path: data/processed/run6_ml/train.jsonl
+val_path: data/processed/run6_ml/val.jsonl
+max_length: 512
+
+output_dir: outputs/run6_xlmr
+
+batch_size: 4
+num_epochs: 2
+learning_rate: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+gradient_accumulation_steps: 4
+
+use_amp: true
+seed: 42
+num_workers: 0
+eval_steps: 0
+early_stopping_patience: 1
+
+use_wandb: false
+wandb_project: AIGC-Text-Detector
+wandb_run_name: run6-stage1
+min_batch_size: 1

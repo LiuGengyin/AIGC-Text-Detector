@@ -1,0 +1,30 @@
+# Run6 Epoch 2：从 Epoch 1 checkpoint 继续微调
+# 基于 outputs/run6_xlmr/best 的已训练权重
+
+model_name: outputs/run6_xlmr/best
+num_labels: 2
+
+train_path: data/processed/run6_ml/train.jsonl
+val_path: data/processed/run6_ml/val.jsonl
+max_length: 512
+
+output_dir: outputs/run6_xlmr_e2
+
+batch_size: 4
+num_epochs: 1
+learning_rate: 1.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+max_grad_norm: 1.0
+gradient_accumulation_steps: 4
+
+use_amp: true
+seed: 42
+num_workers: 0
+eval_steps: 0
+early_stopping_patience: 1
+
+use_wandb: false
+wandb_project: AIGC-Text-Detector
+wandb_run_name: run6-xlmr-e2
+min_batch_size: 1
